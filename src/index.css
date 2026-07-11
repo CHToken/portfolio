@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 #0a0a1a;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0a0a1a;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 3px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-white font-sans;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+  }
+
+  .glass-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/[0.06] hover:border-white/[0.15];
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400;
+  }
+
+  .gradient-text-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold
+           bg-gradient-to-r from-indigo-500 to-purple-600
+           hover:from-indigo-400 hover:to-purple-500
+           transition-all duration-300 shadow-lg shadow-indigo-500/25
+           hover:shadow-indigo-500/40 hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold
+           border border-white/20 hover:border-white/40
+           transition-all duration-300 hover:bg-white/5
+           hover:scale-105 active:scale-95;
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-24 py-20 md:py-32;
+  }
+
+  /* Book Card for Projects */
+  .book-card {
+    @apply glass-hover overflow-hidden cursor-pointer;
+    perspective: 1000px;
+  }
+
+  .book-card:hover .book-card-inner {
+    transform: rotateY(3deg);
+  }
+
+  .book-card-inner {
+    transition: transform 0.4s ease;
+  }
+
+  .book-spine {
+    @apply absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-l-2xl;
+  }
+
+  .book-spine-client {
+    @apply absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-emerald-500 via-cyan-500 to-blue-500 rounded-l-2xl;
+  }
+
+  .star {
+    @apply text-yellow-400 fill-yellow-400 inline-block;
+  }
+
+  /* Work Experience Timeline */
+  .timeline-dot {
+    @apply absolute w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 ring-4 ring-surface flex items-center justify-center;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

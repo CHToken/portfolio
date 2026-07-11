@@ -1,0 +1,77 @@
+const skills = [
+  {
+    category: 'AI & LLM Engineering',
+    icon: 'brain',
+    description: 'Fine-tuning foundation models, building coding agents, multilingual AI systems',
+    skills: [
+      { name: 'LLM Fine-Tuning (Qwen 22B)' },
+      { name: 'PyTorch & Transformers' },
+      { name: 'Retrieval-Augmented Generation (RAG)' },
+      { name: 'Dataset Engineering & Curation' },
+      { name: 'Multilingual AI (Yoruba, Nigerian Pidgin)' },
+      { name: 'AI-Assisted Development Tooling' },
+      { name: 'Prompt Engineering & Optimization' },
+      { name: 'Synthetic Data Generation' },
+    ],
+  },
+  {
+    category: 'High-Scale Backend Systems',
+    icon: 'server',
+    description: 'Architecting distributed systems that handle millions of requests at minimal cost',
+    skills: [
+      { name: 'C# (.NET 8) / ASP.NET Core' },
+      { name: 'Rust' },
+      { name: 'Redis / PostgreSQL / MongoDB / SQL Server' },
+      { name: 'Docker & Containerization' },
+      { name: 'Microservices & Event-Driven Architecture' },
+      { name: 'Infrastructure Cost Optimization' },
+      { name: 'CI/CD Pipelines' },
+      { name: 'Linux Server Administration' },
+    ],
+  },
+  {
+    category: 'Expert in Bots & Automation',
+    icon: 'bot',
+    description: 'Building autonomous trading systems, monitoring bots, and real-time automation pipelines',
+    skills: [
+      { name: 'Trading Bots (CEX + DEX)' },
+      { name: 'Real-Time WebSocket / gRPC / SignalR' },
+      { name: 'MEV Detection & Execution' },
+      { name: 'Telegram Bot Development' },
+      { name: 'Python Automation & Scripting' },
+      { name: 'Multi-Wallet Transaction Systems' },
+      { name: 'Market Making & Volume Generation' },
+      { name: '24/7 Autonomous Monitoring Systems' },
+    ],
+  },
+  {
+    category: 'Web3 & Blockchain',
+    icon: 'blocks',
+    description: 'Full-stack blockchain development across Solana, Ethereum, and TON ecosystems',
+    skills: [
+      { name: 'Solana (Anchor, SPL, gRPC)' },
+      { name: 'Smart Contracts (Solidity, Rust)' },
+      { name: 'DApp Development' },
+      { name: 'Web3.js / Ethers.js / Helius' },
+      { name: 'DeFi Protocol Integration' },
+      { name: 'Token Launch & Liquidity Tools' },
+    ],
+  },
+  {
+    category: 'Full-Stack Delivery',
+    icon: 'code',
+    description: 'End-to-end product development — from database design to polished UIs',
+    skills: [
+      { name: 'React / Next.js / TypeScript' },
+      { name: 'Laravel (PHP)' },
+      { name: 'Tailwind CSS / Bootstrap' },
+      { name: 'REST & GraphQL APIs' },
+      { name: 'PostgreSQL / SQL Server / MySQL' },
+      { name: 'Firebase / Supabase' },
+      { name: 'Nginx / Caddy / Cloudflare' },
+      { name: 'AWS / Azure / Cloud Deployment' },
+    ],
+  },
+];
+
+export default skills;

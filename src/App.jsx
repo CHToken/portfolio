@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import ParticleBg from './components/effects/ParticleBg';
@@ -40,6 +41,7 @@ export default function App() {
         <ContactCTA />
       </main>
       <Footer />
+      <Analytics />
     </div>
   );
 }

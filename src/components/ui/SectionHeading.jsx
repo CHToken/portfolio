@@ -1,27 +1,22 @@
-import { motion } from 'framer-motion';
-
-export default function SectionHeading({ label, title, subtitle, centered = true }) {
+export default function SectionHeading({ label, title, subtitle }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      className={`mb-16 ${centered ? 'text-center' : ''}`}
-    >
-      {label && (
-        <span className="inline-block px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono font-medium mb-4">
-          {label}
-        </span>
-      )}
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 text-balance">
+    <div className="mb-12">
+      <div className="flex items-center gap-3 mb-4">
+        <div className="h-px flex-1 bg-ink-900" />
+        {label && (
+          <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-600">
+            {label}
+          </span>
+        )}
+      </div>
+      <h2 className="text-2xl md:text-3xl font-semibold text-ink-200 mb-2 text-balance">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-white/50 text-lg max-w-2xl mx-auto text-balance">
+        <p className="text-ink-500 text-sm leading-relaxed max-w-xl">
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }

@@ -1,120 +1,60 @@
-import { useState } from 'react';
-import { ExternalLink, ImageOff, Trophy, AlertTriangle, GitFork } from 'lucide-react';
-import AnimatedSection from '../ui/AnimatedSection';
+import { ExternalLink, Trophy, GitFork, AlertTriangle } from 'lucide-react';
 
-function ScreenshotPreview({ url, name }) {
-  const [loaded, setLoaded] = useState(false);
-  const [error, setError] = useState(false);
-
-  const screenshotUrl = `https://api.microlink.io?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
+function ProjectPreview({ name, url }) {
+  const hostname = url ? new URL(url).hostname.replace('www.', '') : null;
+  const favicon = hostname ? `https://www.google.com/s2/favicons?domain=${hostname}&sz=32` : null;
 
   return (
-    <div className="relative w-full h-44 bg-surface-100 rounded-t-2xl overflow-hidden border-b border-white/5">
-      {!error ? (
-        <>
-          <img
-            src={screenshotUrl}
-            alt={`${name} screenshot`}
-            onLoad={() => setLoaded(true)}
-            onError={() => setError(true)}
-            className={`w-full h-full object-cover transition-opacity duration-500 ${
-              loaded ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-          {!loaded && (
-            <div className="absolute inset-0 flex items-center justify-center bg-surface-100">
-              <div className="w-6 h-6 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
-            </div>
-          )}
-        </>
-      ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-surface-100 to-surface-200 gap-2">
-          <ImageOff size={28} className="text-white/20" />
-          <span className="text-white/20 text-xs font-mono px-2 text-center">{name}</span>
-        </div>
-      )}
+    <div className="w-full h-36 bg-paper-300 border-b border-ink-900 flex items-center justify-center">
+      <div className="text-center">
+        {favicon && <img src={favicon} alt="" className="w-7 h-7 mx-auto mb-1.5 opacity-40" />}
+        <span className="text-ink-600 text-[11px] font-mono">{hostname || name}</span>
+      </div>
     </div>
   );
 }
 
 export default function ProjectBookCard({ project, index, isClient = false }) {
-  const spineClass = isClient ? 'book-spine-client' : 'book-spine';
-
   return (
-    <AnimatedSection delay={index * 0.05} className="book-card relative group">
-      <div className="book-card-inner">
-        <div className={spineClass} />
+    <div className="dossier-card-hover overflow-hidden p-0 flex flex-col h-full">
+      <ProjectPreview url={project.url} name={project.name} />
 
-        <div className="pl-4">
-          <ScreenshotPreview url={project.url} name={project.name} />
-
-          <div className="p-5 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="text-base font-semibold text-white group-hover:text-indigo-400 transition-colors line-clamp-1">
-                {project.name}
-              </h3>
-              {project.hackathon && (
-                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-mono font-medium">
-                  <Trophy size={10} />
-                  Hackathon
-                </span>
-              )}
-              {project.openSource && (
-                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-mono font-medium">
-                  <GitFork size={10} />
-                  Open Source
-                </span>
-              )}
-              {project.disclaimer && (
-                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-mono font-medium">
-                  <AlertTriangle size={10} />
-                  Unfunded
-                </span>
-              )}
-              {!project.hackathon && !project.openSource && !project.disclaimer && project.featured && (
-                <span className="shrink-0 px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-mono font-medium">
-                  Featured
-                </span>
-              )}
-              {project.period && (
-                <span className="shrink-0 text-white/30 text-[10px] font-mono">
-                  {project.period}
-                </span>
-              )}
-            </div>
-
-            <p className="text-white/40 text-sm leading-relaxed line-clamp-2">
-              {project.tagline}
-            </p>
-
-            <div className="flex flex-wrap gap-1.5">
-              {project.stack.slice(0, 4).map((t) => (
-                <span
-                  key={t}
-                  className="px-2 py-0.5 rounded-md bg-white/5 text-white/40 text-[10px] font-mono"
-                >
-                  {t}
-                </span>
-              ))}
-              {project.stack.length > 4 && (
-                <span className="px-2 py-0.5 rounded-md bg-white/5 text-white/30 text-[10px] font-mono">
-                  +{project.stack.length - 4}
-                </span>
-              )}
-            </div>
-
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 transition-colors group/link"
-            >
-              <span>View Project</span>
-              <ExternalLink size={12} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-            </a>
-          </div>
+      <div className="p-4 space-y-3 flex flex-col flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-sm font-semibold text-ink-200 line-clamp-1">{project.name}</h3>
+          {project.hackathon && (
+            <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono uppercase text-amber-500 border border-amber-500/20">
+              <Trophy size={9} />Hackathon
+            </span>
+          )}
+          {project.openSource && (
+            <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono uppercase text-brass-500 border border-brass-600/20">
+              <GitFork size={9} />Open
+            </span>
+          )}
+          {project.disclaimer && (
+            <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono uppercase text-red-400 border border-red-500/20">
+              <AlertTriangle size={9} />Unfunded
+            </span>
+          )}
         </div>
+
+        <p className="text-ink-500 text-xs leading-relaxed line-clamp-2">{project.tagline}</p>
+
+        <div className="flex flex-wrap gap-1 mt-auto">
+          {project.stack.slice(0, 3).map((t) => (
+            <span key={t} className="px-2 py-0.5 text-[10px] font-mono text-ink-600 border border-ink-900">{t}</span>
+          ))}
+          {project.stack.length > 3 && (
+            <span className="px-2 py-0.5 text-[10px] font-mono text-ink-700 border border-ink-900">+{project.stack.length - 3}</span>
+          )}
+        </div>
+
+        <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-brass-600 hover:text-brass-400 transition-colors focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600">
+          <span>Visit</span>
+          <ExternalLink size={10} />
+        </a>
       </div>
-    </AnimatedSection>
+    </div>
   );
 }

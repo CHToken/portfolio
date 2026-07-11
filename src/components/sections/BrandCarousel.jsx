@@ -1,146 +1,71 @@
-import { motion } from 'framer-motion';
 import {
-  SiDotnet,
-  SiRust,
-  SiTypescript,
-  SiJavascript,
-  SiPython,
-  SiNodedotjs,
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiPostgresql,
-  SiRedis,
-  SiMongodb,
-  SiMysql,
-  SiDocker,
-  SiKubernetes,
-  SiSolana,
-  SiSolidity,
-  SiPytorch,
-  SiLaravel,
-  SiNginx,
-  SiLinux,
-  SiGithubactions,
-  SiGraphql,
-  SiCss,
-  SiKotlin,
-  SiAndroid,
-  SiSupabase,
-  SiFirebase,
+  SiDotnet, SiRust, SiTypescript, SiJavascript, SiPython, SiNodedotjs,
+  SiReact, SiNextdotjs, SiTailwindcss, SiPostgresql, SiRedis, SiMongodb,
+  SiMysql, SiDocker, SiKubernetes, SiSolana, SiSolidity, SiPytorch,
+  SiLaravel, SiNginx, SiLinux, SiGithubactions, SiGraphql, SiCss,
+  SiKotlin, SiAndroid, SiSupabase, SiFirebase,
 } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 import SectionHeading from '../ui/SectionHeading';
 import brands from '../../data/brands';
 
 const ICON_MAP = {
-  SiDotnet,
-  SiRust,
-  SiTypescript,
-  SiJavascript,
-  SiPython,
-  SiNodedotjs,
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiPostgresql,
-  SiRedis,
-  SiMongodb,
-  SiMysql,
-  SiDocker,
-  SiKubernetes,
-  SiSolana,
-  SiSolidity,
-  SiPytorch,
-  SiLaravel,
-  SiNginx,
-  FaAws,
-  SiLinux,
-  SiGithubactions,
-  SiGraphql,
-  SiCss,
-  SiKotlin,
-  SiAndroid,
-  SiSupabase,
-  SiFirebase,
+  SiDotnet, SiRust, SiTypescript, SiJavascript, SiPython, SiNodedotjs,
+  SiReact, SiNextdotjs, SiTailwindcss, SiPostgresql, SiRedis, SiMongodb,
+  SiMysql, SiDocker, SiKubernetes, SiSolana, SiSolidity, SiPytorch,
+  SiLaravel, SiNginx, SiLinux, SiGithubactions, SiGraphql, SiCss,
+  SiKotlin, SiAndroid, SiSupabase, SiFirebase, FaAws,
 };
 
 function TechLogo({ item }) {
   if (item.icon && ICON_MAP[item.icon]) {
     const IconComponent = ICON_MAP[item.icon];
-    return (
-      <IconComponent
-        size={22}
-        className="text-white/50 group-hover:text-white transition-colors duration-300 shrink-0"
-      />
-    );
+    return <IconComponent size={16} className="text-ink-600 group-hover:text-ink-400 transition-colors duration-200 shrink-0" />;
   }
-  if (item.logoUrl) {
-    return (
-      <div className="w-6 h-6 flex items-center justify-center shrink-0">
-        <img
-          src={item.logoUrl}
-          alt={item.name}
-          className="w-5 h-5 object-contain opacity-50 group-hover:opacity-100 transition-all duration-300"
-          loading="lazy"
-        />
-      </div>
-    );
-  }
-  return (
-    <span className="text-lg shrink-0 group-hover:scale-110 transition-transform duration-300">
-      {item.fallback || '◆'}
-    </span>
-  );
+  return <span className="text-xs text-ink-600 group-hover:text-ink-400 shrink-0 font-mono">{item.fallback || '◆'}</span>;
 }
 
-function CarouselRow({ items, reverse = false }) {
+function CarouselRow({ items, reverse = false, textOnly = false }) {
   const displayItems = [...items, ...items];
 
   return (
-    <div className="overflow-hidden py-3">
-      <motion.div
-        animate={{ x: reverse ? ['-50%', '0%'] : ['0%', '-50%'] }}
-        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-        className="flex gap-6 whitespace-nowrap w-max"
-      >
-        {displayItems.map((item, i) => (
-          <div
-            key={`${item.name}-${i}`}
-            className="flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.08] hover:border-white/[0.15] transition-all duration-300 group"
-          >
-            <TechLogo item={item} />
-            <span className="text-white/50 group-hover:text-white/70 transition-colors font-medium text-sm">
-              {item.name}
-            </span>
-          </div>
-        ))}
-      </motion.div>
+    <div className="overflow-hidden py-2">
+      <div className="flex gap-3 whitespace-nowrap animate-scroll" style={reverse ? { animationDirection: 'reverse' } : {}}>
+        <div className="flex gap-3 shrink-0">
+          {displayItems.map((item, i) => (
+            <div key={`${item.name}-${i}`} className="flex items-center gap-2 px-3 py-1.5 border border-ink-900 hover:border-ink-700 hover:bg-paper-50 transition-colors duration-200 group">
+              {!textOnly && <TechLogo item={item} />}
+              <span className="text-ink-500 text-[11px] font-mono group-hover:text-ink-300 transition-colors">{item.name}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-3 shrink-0">
+          {displayItems.map((item, i) => (
+            <div key={`${item.name}-dup-${i}`} className="flex items-center gap-2 px-3 py-1.5 border border-ink-900 hover:border-ink-700 hover:bg-paper-50 transition-colors duration-200 group">
+              {!textOnly && <TechLogo item={item} />}
+              <span className="text-ink-500 text-[11px] font-mono group-hover:text-ink-300 transition-colors">{item.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function BrandCarousel() {
   return (
-    <section id="partners" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/[0.02] to-transparent pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto">
-        <SectionHeading
-          label="Work, Clients & Projects"
-          title="Where I've Made an Impact"
-          subtitle="Technologies I work with daily and organizations I've delivered for."
-        />
-
-        <div className="space-y-2">
-          <p className="text-white/30 text-xs font-mono uppercase tracking-widest mb-2 px-2">
-            Core Technologies
-          </p>
-          <CarouselRow items={brands.technologies} />
-          <p className="text-white/30 text-xs font-mono uppercase tracking-widest mb-2 px-2 mt-6">
-            Companies & Collaborations
-          </p>
-          <CarouselRow items={brands.clients} reverse />
+    <section id="partners" className="section-padding overflow-hidden">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading label="Stack & Clients" title="Where I've Made an Impact" subtitle="Technologies and organizations I've delivered for." />
+        <div className="space-y-8">
+          <div>
+            <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-600 mb-2">Core Technologies</p>
+            <CarouselRow items={brands.technologies} />
+          </div>
+          <div>
+            <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-600 mb-2">Companies & Collaborations</p>
+            <CarouselRow items={brands.clients} reverse textOnly />
+          </div>
         </div>
       </div>
     </section>

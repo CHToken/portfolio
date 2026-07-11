@@ -4,22 +4,22 @@ import workExperience from '../../data/workExperience';
 
 export default function WorkExperience() {
   return (
-    <section id="experience" className="section-padding relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-500/[0.02] to-transparent pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto">
+    <section id="experience" className="section-padding">
+      <div className="max-w-3xl mx-auto">
         <SectionHeading
-          label="Work Experience"
+          label="Experience"
           title="Where I've Made an Impact"
-          subtitle="From scaling banking infrastructure to building real-time food delivery systems, each role has sharpened my ability to deliver at any scale."
+          subtitle="From scaling banking infrastructure to building real-time food delivery systems."
         />
 
-        <div className="relative">
+        <div className="relative pl-8">
+          {/* Vertical line */}
+          <div className="absolute left-[11px] top-2 bottom-0 w-px bg-ink-900" />
+
           {workExperience.map((exp, i) => (
             <WorkExperienceCard
               key={exp.id}
               experience={exp}
-              index={i}
               isLast={i === workExperience.length - 1}
             />
           ))}

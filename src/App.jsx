@@ -1,7 +1,6 @@
 import { Analytics } from '@vercel/analytics/react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
-import ParticleBg from './components/effects/ParticleBg';
 import Hero from './components/sections/Hero';
 import AboutMe from './components/sections/AboutMe';
 import WorkExperience from './components/sections/WorkExperience';
@@ -18,22 +17,22 @@ import config from './data/config';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen">
-      <ParticleBg />
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-ink-100 focus:text-paper focus:text-sm focus:font-mono focus:outline-none"
+      >
+        Skip to content
+      </a>
       <Header />
-      <main className="relative z-10">
-        {/* PERSONAL IDENTITY — Soledayo Fadakinte */}
+      <main id="main-content">
         <Hero />
         <AboutMe />
         <WorkExperience />
         <SkillsClassified />
         <PersonalProjects />
         {config.showRecommendations && <Recommendations />}
-
-        {/* BRAND DIVIDER */}
         <BrandDivider />
-
-        {/* BUSINESS IDENTITY — TechyTro Software Development */}
         <ClientProjects />
         <Services />
         <BrandCarousel />
@@ -42,7 +41,6 @@ export default function App() {
       </main>
       <Footer />
       <Analytics />
-    </div>
+    </>
   );
 }
-

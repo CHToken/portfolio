@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Checkup — Soledayo Fadakinte Portfolio</title>
+  <style>
+    :root {
+      --bg: #0d0b09;
+      --surface: #181612;
+      --border: rgba(255,255,255,0.06);
+      --text: #e7e5e4;
+      --text-muted: #a8a29e;
+      --text-faint: #78716c;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --copper: #d4812b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; }
+    .score-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem; border-radius: 0.75rem;
+      font-size: 1.5rem; font-weight: 700; margin-top: 1rem;
+    }
+    .traffic { display: flex; gap: 1.5rem; margin: 1.5rem 0; }
+    .traffic-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted); }
+    .traffic-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-healthy { background: var(--green); }
+    .dot-watch { background: var(--amber); }
+    .dot-critical { background: var(--red); }
+
+    table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+    th { text-align: left; padding: 0.75rem 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); border-bottom: 1px solid var(--border); }
+    td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.875rem; }
+    .vital-name { font-weight: 600; color: var(--text); }
+    .status { font-weight: 600; }
+    .status-healthy { color: var(--green); }
+    .status-watch { color: var(--amber); }
+    .status-critical { color: var(--red); }
+    .score-col { text-align: center; font-weight: 700; font-size: 1rem; }
+    .evidence { color: var(--text-muted); font-size: 0.8rem; }
+
+    .changes { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.5rem; margin: 2rem 0; }
+    .changes h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); margin-bottom: 1rem; }
+    .changes li { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .changes li .done { color: var(--green); }
+
+    .prescriptions { margin: 2rem 0; }
+    .prescriptions h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); margin-bottom: 1rem; }
+    .prescriptions ol { padding-left: 1.25rem; }
+    .prescriptions li { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.75rem; line-height: 1.5; }
+    .prescriptions li strong { color: var(--text); }
+
+    .footer-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text-faint); font-size: 0.75rem; }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem; }
+      table { font-size: 0.8rem; }
+      td, th { padding: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Design Checkup</h1>
+      <p class="subtitle">Soledayo Fadakinte Portfolio · July 2026 · Post-deslop audit</p>
+      <div class="score-badge">
+        <span>35</span>
+        <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ 60</span>
+      </div>
+      <div class="traffic">
+        <div class="traffic-item"><span class="traffic-dot dot-healthy"></span> 1 Healthy</div>
+        <div class="traffic-item"><span class="traffic-dot dot-watch"></span> 5 Watch</div>
+        <div class="traffic-item"><span class="traffic-dot dot-critical"></span> 0 Critical</div>
+      </div>
+    </header>
+
+    <h2 style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-faint);margin-bottom:1rem;">Vital Signs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Vital</th>
+          <th style="text-align:center;">Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="vital-name">Intentionality</td>
+          <td class="score-col">10/10</td>
+          <td><span class="status status-healthy">Healthy</span></td>
+        </tr>
+        <tr><td colspan="3" class="evidence">Copper/gold palette with project-level justification. Left-aligned hero, mixed-weight AboutMe cards, full-width featured Services card. Section headings use horizontal rules instead of pill badges. Footer reads "Lagos, Nigeria" instead of framework credits. Every decision reads as chosen, not defaulted.</td></tr>
+
+        <tr>
+          <td class="vital-name">Readability</td>
+          <td class="score-col">5/10</td>
+          <td><span class="status status-watch">Watch</span></td>
+        </tr>
+        <tr><td colspan="3" class="evidence">Primary body passes ~5.2:1. Secondary text at `text-stone-500` (~4.1:1) is borderline. Footer text at `text-stone-600` (~3.2:1) and `text-stone-700` (~2.5:1) falls below readable levels. Headings are strong (16:1+). Measure is constrained.</td></tr>
+
+        <tr>
+          <td class="vital-name">Usability</td>
+          <td class="score-col">5/10</td>
+          <td><span class="status status-watch">Watch</span></td>
+        </tr>
+        <tr><td colspan="3" class="evidence">Core portfolio browsing and calendar scheduling work. Navigation is clear. Missing: skip-to-content link, labeled carousel items for keyboard, keyboard-navigable carousel.</td></tr>
+
+        <tr>
+          <td class="vital-name">Responsiveness</td>
+          <td class="score-col">5/10</td>
+          <td><span class="status status-watch">Watch</span></td>
+        </tr>
+        <tr><td colspan="3" class="evidence">Mobile hamburger nav works. Grids collapse 3→2→1 columns. Type scales across breakpoints. Missing: container queries, safe-area-inset-*, thumb-zone optimization for mobile CTAs, viewport-fit=cover.</td></tr>
+
+        <tr>
+          <td class="vital-name">Speed</td>
+          <td class="score-col">5/10</td>
+          <td><span class="status status-watch">Watch</span></td>
+        </tr>
+        <tr><td colspan="3" class="evidence">Build: 372KB JS (125KB gzipped), 31KB CSS (5.8KB gzipped). Particle canvas reduced to 50 particles. External screenshot API removed. react-icons/all still a heavy import. No lazy loading below fold.</td></tr>
+
+        <tr>
+          <td class="vital-name">Accessibility</td>
+          <td class="score-col">5/10</td>
+          <td><span class="status status-watch">Watch</span></td>
+        </tr>
+        <tr><td colspan="3" class="evidence">Focus rings added globally and on interactive elements. prefers-reduced-motion respected. aria-label on mobile toggle and star rating. Missing: skip-to-content, ARIA live region for typewriter, carousel accessible alternative, screen reader testing. Improved from Critical pre-deslop.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="changes">
+      <h2>Changes Since Last Checkup (Post-deslop)</h2>
+      <ul>
+        <li><span class="done">✅</span> Focus rings added globally on all interactive elements</li>
+        <li><span class="done">✅</span> prefers-reduced-motion CSS media query disables all animations</li>
+        <li><span class="done">✅</span> Low-contrast text switched from opacity-based to hex stone values</li>
+        <li><span class="done">✅</span> Compositional monotony broken — left-aligned hero, mixed-weight grids</li>
+        <li><span class="done">✅</span> Scale-on-hover removed from buttons and icons</li>
+        <li><span class="done">✅</span> Particle count reduced from 60 to 50, connection range tightened</li>
+        <li><span class="done">✅</span> "Built with React + Tailwind" footer line replaced with "Lagos, Nigeria"</li>
+      </ul>
+    </div>
+
+    <div class="prescriptions">
+      <h2>Prescriptions (Priority Order)</h2>
+      <ol>
+        <li><strong>Fix remaining contrast failures</strong> — Raise footer credit and location from `text-stone-600/700` to `text-stone-500` minimum for AA compliance.</li>
+        <li><strong>Add skip-to-content link</strong> — First focusable element, visible on focus, links to `<main>`.</li>
+        <li><strong>Make carousel accessible</strong> — Add `aria-hidden="true"` to decorative carousel or provide pause button + keyboard navigation.</li>
+        <li><strong>Add ARIA live region to typewriter</strong> — Rotating text should announce changes to screen readers via `aria-live="polite"`.</li>
+        <li><strong>Add safe-area-inset handling</strong> — Apply `env(safe-area-inset-*)` to fixed header and footer for notched devices.</li>
+        <li><strong>Lazy-load below-fold sections</strong> — Wrap below-fold content in React.lazy for smaller initial bundle.</li>
+        <li><strong>Thumb-zone mobile optimization</strong> — Position primary CTA in the bottom 25% on mobile viewports.</li>
+      </ol>
+    </div>
+
+    <div class="footer-note">
+      Checkup generated July 2026 · Soledayo Fadakinte Portfolio · Copper/emerald identity post-deslop<br>
+      No critical blockers. Safe to proceed with development. 35/60 — improved from pre-deslop baseline.
+    </div>
+  </div>
+</body>
+</html>

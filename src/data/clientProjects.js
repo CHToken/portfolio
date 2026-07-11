@@ -56,15 +56,6 @@ const clientProjects = [
     stack: ['Python', 'Selenium', 'FastAPI', 'Redis', 'PostgreSQL'],
   },
   {
-    id: 'solana-deployer',
-    name: 'Solana Token Deployer',
-    url: 'https://solana-token-deployer-dapp.vercel.app',
-    tagline: 'One-click SPL token deployment with full metadata support',
-    description: 'Complete decentralized application for creating and deploying SPL tokens on Solana. Supports metadata, mint authority management, and instant deployment with a polished UI and wallet integration.',
-    stack: ['Solana', 'Anchor', 'Rust', 'React', 'Web3.js'],
-    disclaimer: true,
-  },
-  {
     id: 'clswap',
     name: 'CLSwap',
     url: 'https://clswap-new-bugg-fix.vercel.app',

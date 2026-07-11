@@ -4,26 +4,31 @@ export default function ParticleBg() {
   const canvasRef = useRef(null);
   const animationRef = useRef(null);
   const particlesRef = useRef([]);
+  const prefersReduced = useRef(false);
 
   const initParticles = useCallback((canvas) => {
     const particles = [];
-    const count = 60;
+    const count = 50;
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        radius: Math.random() * 1.5 + 0.5,
-        opacity: Math.random() * 0.5 + 0.1,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 1.2 + 0.4,
+        opacity: Math.random() * 0.4 + 0.08,
       });
     }
     return particles;
   }, []);
 
   useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    prefersReduced.current = motionQuery.matches;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (prefersReduced.current) return;
 
     const ctx = canvas.getContext('2d');
     let particles = particlesRef.current;
@@ -41,7 +46,8 @@ export default function ParticleBg() {
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particles.forEach((p) => {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
 
@@ -50,24 +56,24 @@ export default function ParticleBg() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${p.opacity})`;
+        ctx.fillStyle = `rgba(20, 184, 152, ${p.opacity})`;
         ctx.fill();
 
-        // Draw connections
-        particles.forEach((other) => {
+        for (let j = i + 1; j < particles.length; j++) {
+          const other = particles[j];
           const dx = p.x - other.x;
           const dy = p.y - other.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          if (dist < 100) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.05 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(20, 184, 152, ${0.04 * (1 - dist / 100)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
-        });
-      });
+        }
+      }
 
       animationRef.current = requestAnimationFrame(animate);
     };

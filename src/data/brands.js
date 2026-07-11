@@ -32,15 +32,15 @@ const brands = {
     { name: 'Supabase', icon: 'SiSupabase' },
   ],
   clients: [
-    { name: 'Eatly.io', icon: null, fallback: '🍽️' },
+    { name: 'Eatly.io', icon: null },
     { name: 'Shanonobank', icon: null, logoUrl: 'https://shanonobank.com/favicon.ico' },
-    { name: 'Miraton Matador Group', icon: null, fallback: '🏢' },
-    { name: 'Eden by Kemi', icon: null, fallback: '🎙️' },
-    { name: 'USD Pepe', icon: null, fallback: '🐸' },
-    { name: 'Colosseum Hackathon', icon: null, fallback: '🏆' },
-    { name: "O'cee Exchange", icon: null, fallback: '💱' },
-    { name: 'Monarq Escrow', icon: null, fallback: '🔐' },
-    { name: 'StoopidAssAI', icon: null, fallback: '🤪' },
+    { name: 'Miraton Matador Group', icon: null },
+    { name: 'Eden by Kemi', icon: null },
+    { name: 'USD Pepe', icon: null },
+    { name: 'Colosseum Hackathon', icon: null },
+    { name: "O'cee Exchange", icon: null },
+    { name: 'Monarq Escrow', icon: null },
+    { name: 'StoopidAssAI', icon: null },
   ],
 };
 

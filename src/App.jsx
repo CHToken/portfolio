@@ -13,6 +13,7 @@ import BrandCarousel from './components/sections/BrandCarousel';
 import Testimonials from './components/sections/Testimonials';
 import Recommendations from './components/sections/Recommendations';
 import ContactCTA from './components/sections/ContactCTA';
+import config from './data/config';
 
 export default function App() {
   return (
@@ -26,7 +27,7 @@ export default function App() {
         <WorkExperience />
         <SkillsClassified />
         <PersonalProjects />
-        <Recommendations />
+        {config.showRecommendations && <Recommendations />}
 
         {/* BRAND DIVIDER */}
         <BrandDivider />
@@ -35,10 +36,11 @@ export default function App() {
         <ClientProjects />
         <Services />
         <BrandCarousel />
-        <Testimonials />
+        {config.showTestimonials && <Testimonials />}
         <ContactCTA />
       </main>
       <Footer />
     </div>
   );
 }
+

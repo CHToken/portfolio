@@ -1,11 +1,11 @@
 const clientProjects = [
   {
-    id: 'ocee',
-    name: "O'cee Exchange",
-    url: 'https://ocee.ng',
-    tagline: 'All-in-one crypto, gift card & bill payment exchange with PWA support',
-    description: 'Built a full digital exchange platform enabling users to trade cryptocurrencies and gift cards, pay utility bills, buy airtime, and book event tickets — all in one place. Features real-time rate calculator, virtual accounts, instant wallet funding, referral rewards, and a cross-platform PWA installable on iOS and Android.',
-    stack: ['React', 'Node.js', 'PWA', 'PostgreSQL', 'Tailwind CSS'],
+    id: 'chibless',
+    name: 'Chibless Data',
+    url: 'https://chiblessdata.com',
+    tagline: 'Automated VTU platform for cheap data & instant airtime',
+    description: 'Built an automated telecom vending platform for buying MTN, Airtel, Glo, and 9mobile data and airtime at live wholesale prices across Nigeria. Features instant automated delivery, wallet funding, automatic refunds on failed orders, agent/reseller accounts with commissions, and a PWA-ready experience.',
+    stack: ['Next.js', 'React', 'PWA'],
   },
   {
     id: 'ocee-events',
@@ -14,6 +14,14 @@ const clientProjects = [
     tagline: "Africa's premier event ticketing & instant payout platform",
     description: "Built a full event ticketing and hosting platform for concerts, conferences, raves, and VIP galas across Nigeria. Supports multi-tier ticket passes with cryptographic anti-screenshot QR codes, 0.2s gate check-in, instant bank payouts to organizers, zero setup fees, and integrated payments via crypto, gift cards, and bill pay.",
     stack: ['Bootstrap', 'JavaScript', 'Paystack', 'PWA'],
+  },
+  {
+    id: 'ocee',
+    name: "O'cee Exchange",
+    url: 'https://ocee.ng',
+    tagline: 'All-in-one crypto, gift card & bill payment exchange with PWA support',
+    description: 'Built a full digital exchange platform enabling users to trade cryptocurrencies and gift cards, pay utility bills, buy airtime, and book event tickets — all in one place. Features real-time rate calculator, virtual accounts, instant wallet funding, referral rewards, and a cross-platform PWA installable on iOS and Android.',
+    stack: ['React', 'Node.js', 'PWA', 'PostgreSQL', 'Tailwind CSS'],
   },
   {
     id: 'eden',
@@ -78,14 +86,6 @@ const clientProjects = [
     tagline: 'Liquidity pool token locking DApp for trustless launches',
     description: 'Decentralized application for locking LP tokens with time-based vesting schedules, multi-signature controls, and fully transparent unlock schedules to build trust in token launches.',
     stack: ['React', 'Solidity', 'Web3.js', 'Ethers.js'],
-  },
-  {
-    id: 'chibless',
-    name: 'Chibless Data',
-    url: 'https://chiblessdata.com',
-    tagline: 'Automated VTU platform for cheap data & instant airtime',
-    description: 'Built an automated telecom vending platform for buying MTN, Airtel, Glo, and 9mobile data and airtime at live wholesale prices across Nigeria. Features instant automated delivery, wallet funding, automatic refunds on failed orders, agent/reseller accounts with commissions, and a PWA-ready experience.',
-    stack: ['Next.js', 'React', 'PWA'],
   },
 ];
 

@@ -1,15 +1,36 @@
+import { useState } from 'react';
 import { ExternalLink, Trophy, GitFork, AlertTriangle } from 'lucide-react';
 
-function ProjectPreview({ name, url }) {
+function ProjectPreview({ project }) {
+  const { id, name, url } = project;
+  const [failed, setFailed] = useState(false);
   const hostname = url ? new URL(url).hostname.replace('www.', '') : null;
   const favicon = hostname ? `https://www.google.com/s2/favicons?domain=${hostname}&sz=32` : null;
+  const snapshot = id ? `${import.meta.env.BASE_URL}project-previews/${id}.jpg` : null;
 
   return (
-    <div className="w-full h-36 bg-paper-300 border-b border-ink-900 flex items-center justify-center">
-      <div className="text-center">
-        {favicon && <img src={favicon} alt="" className="w-7 h-7 mx-auto mb-1.5 opacity-40" />}
-        <span className="text-ink-600 text-[11px] font-mono">{hostname || name}</span>
-      </div>
+    <div className="relative w-full h-36 bg-paper-300 border-b border-ink-900 overflow-hidden">
+      {snapshot && !failed ? (
+        <img
+          src={snapshot}
+          alt={`${name} preview`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover object-top"
+        />
+      ) : (
+        <div className="w-full h-full flex items-center justify-center">
+          <div className="text-center">
+            {favicon && <img src={favicon} alt="" className="w-7 h-7 mx-auto mb-1.5 opacity-40" />}
+            <span className="text-ink-600 text-[11px] font-mono">{hostname || name}</span>
+          </div>
+        </div>
+      )}
+      {hostname && (
+        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 text-[9px] font-mono text-ink-700 bg-paper-300/90 border border-ink-900/20">
+          {hostname}
+        </span>
+      )}
     </div>
   );
 }
@@ -17,7 +38,7 @@ function ProjectPreview({ name, url }) {
 export default function ProjectBookCard({ project, index, isClient = false }) {
   return (
     <div className="dossier-card-hover overflow-hidden p-0 flex flex-col h-full">
-      <ProjectPreview url={project.url} name={project.name} />
+      <ProjectPreview project={project} />
 
       <div className="p-4 space-y-3 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-2">

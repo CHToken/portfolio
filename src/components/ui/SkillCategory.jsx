@@ -15,7 +15,12 @@ export default function SkillCategory({ skillGroup, index }) {
       </div>
       <div className="flex flex-wrap gap-1.5 mt-auto">
         {skillGroup.skills.map((skill) => (
-          <span key={skill.name} className="tag">{skill.name}</span>
+          <span
+            key={skill.name}
+            className="inline-flex items-center px-2.5 py-1 text-sm text-ink-400 border border-ink-800 bg-paper-200/40"
+          >
+            {skill.name}
+          </span>
         ))}
       </div>
     </div>

@@ -23,7 +23,6 @@ const personalProjects = [
   {
     id: 'coding-llm',
     name: 'Coding LLM Research',
-    url: 'https://github.com/CHToken',
     tagline: 'Coding-specialized LLM fine-tuned from Qwen 22B',
     description: 'Fine-tuned a coding-focused language model using Qwen 22B as the base, trained on curated software repositories, engineering workflows, and multilingual datasets including Yoruba and Nigerian Pidgin. Built automated dataset collection pipelines, evaluation workflows for coding quality, and developer-focused prompting strategies.',
     stack: ['Python', 'Qwen', 'PyTorch', 'Transformers', 'Kaggle GPU'],
@@ -41,7 +40,7 @@ const personalProjects = [
   },
   {
     id: 'ats',
-    name: 'ATS For Job Seeker',
+    name: 'ATSForJobSeeker',
     url: 'https://atsforjobseeker.online',
     tagline: 'AI-powered resume optimization and job matching',
     description: 'Helps job seekers optimize resumes for Applicant Tracking Systems using AI-driven keyword analysis, formatting recommendations, and job description matching. Features include resume scoring, improvement suggestions, and industry-specific templates.',

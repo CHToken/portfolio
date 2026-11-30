@@ -6,7 +6,7 @@ function ProjectPreview({ project }) {
   const [failed, setFailed] = useState(false);
   const hostname = url ? new URL(url).hostname.replace('www.', '') : null;
   const favicon = hostname ? `https://www.google.com/s2/favicons?domain=${hostname}&sz=32` : null;
-  const snapshot = id ? `${import.meta.env.BASE_URL}project-previews/${id}.jpg` : null;
+  const snapshot = url && id ? `${import.meta.env.BASE_URL}project-previews/${id}.jpg` : null;
 
   return (
     <div className="relative w-full h-36 bg-paper-300 border-b border-ink-900 overflow-hidden">
@@ -71,10 +71,12 @@ export default function ProjectBookCard({ project, index, isClient = false }) {
           )}
         </div>
 
-        <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-brass-600 hover:text-brass-400 transition-colors focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600">
-          <span>Visit</span>
-          <ExternalLink size={10} />
-        </a>
+        {project.url && (
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-brass-600 hover:text-brass-400 transition-colors focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600">
+            <span>Visit</span>
+            <ExternalLink size={10} />
+          </a>
+        )}
       </div>
     </div>
   );

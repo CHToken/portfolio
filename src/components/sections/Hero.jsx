@@ -2,7 +2,7 @@ import { ArrowRight, Github } from 'lucide-react';
 import Typewriter from '../effects/Typewriter';
 import ProofLedger from '../ui/ProofLedger';
 import social from '../../data/social';
-import meImg from '../../assets/images/me-removebg-2.png';
+import meImg from '../../assets/images/me-removebg-preview.png';
 
 export default function Hero() {
   return (
@@ -64,16 +64,16 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="shrink-0 lg:flex lg:w-[26rem] lg:flex-col xl:w-[30rem]">
-            <div className="relative border border-ink-800 bg-ink-100">
-              <img
-                src={meImg}
-                alt="Soledayo Fadakinte"
-                className="h-[22rem] w-full object-cover object-top md:h-[28rem] lg:h-full lg:min-h-[26rem]"
-              />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-brass-600" />
-            </div>
-            <p className="mt-3 font-mono text-2xs uppercase leading-relaxed tracking-[0.14em] text-ink-600">
+          {/* The cutout stands on the column's baseline; no frame, no plate. */}
+          <div className="flex shrink-0 flex-col justify-end lg:w-[24rem] xl:w-[28rem]">
+            <img
+              src={meImg}
+              alt="Soledayo Fadakinte"
+              width="479"
+              height="521"
+              className="mx-auto h-[22rem] w-auto object-contain object-bottom [mask-image:linear-gradient(to_bottom,#000_78%,transparent_99%)] md:h-[26rem] lg:mx-0 lg:h-auto lg:max-h-[32rem] lg:w-full"
+            />
+            <p className="mt-3 border-t border-ink-900 pt-3 font-mono text-2xs uppercase leading-relaxed tracking-[0.14em] text-ink-600">
               Founder · TechyTro Software Development
               <br />
               Lagos, Nigeria

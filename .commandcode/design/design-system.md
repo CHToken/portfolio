@@ -66,6 +66,8 @@ Three families, each with one job.
 
 Hero name is set at `clamp(3.75rem, 11vw, 8.5rem)` with `leading-[0.88]` and `tracking-[-0.03em]` — the largest type on the page by a wide margin. It flows with the viewport rather than snapping between breakpoints.
 
+The hero portrait uses `me-removebg-preview.png` (genuinely transparent, 53.5% of pixels clear), not `me-removebg-2.png`, which despite its filename is an opaque white-background photo. The cutout carries a bottom mask (`linear-gradient` to transparent) so it dissolves into the canvas instead of ending on a hard crop line — no plate or frame around it.
+
 ### Scale
 
 | Token | Size / line-height | Use |

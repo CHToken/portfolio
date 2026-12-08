@@ -8,4 +8,5 @@
 - Use a cool, professional color palette (slate/steel/neutral tones) suited for a senior backend engineer — avoid warm, earthy palettes like copper/amber. Confidence: 0.65
 - Use flex-wrap with justify-center instead of CSS Grid for card layouts when orphan items should center on incomplete rows (e.g., 10 cards in 3-col, 5 cards in 2-col). Confidence: 0.70
 - Cards in Career Perspective, Personal Projects, and Research sections must have uniform/equal height regardless of content length. Confidence: 0.80
+- Hero portrait should be a genuinely transparent cutout composited directly on the page background — don't ship an opaque-background photo that needs a white plate/border to look intentional. Confidence: 0.60
 - Scroll-driven interactions over hover-only ones — e.g. project previews should advance automatically as the user scrolls through the list, not require moving the mouse over each item. Confidence: 0.70

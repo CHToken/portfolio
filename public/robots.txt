@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Assets crawlers do not need
+Disallow: /project-previews/
+
+Sitemap: https://soledayo.vercel.app/sitemap.xml

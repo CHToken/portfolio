@@ -19,7 +19,7 @@ export default function AboutMe() {
         <SectionHeading
           label="About"
           title="Senior backend engineer who kept moving up the stack"
-          subtitle="Nine years building systems that move money, food, and data at scale."
+          subtitle="Six years building systems that move money, food, and data at scale."
         />
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">

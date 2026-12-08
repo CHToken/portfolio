@@ -60,7 +60,7 @@ export default function BrandCarousel() {
         <SectionHeading
           label="Stack & Clients"
           title="Tools I reach for, teams I've shipped with"
-          subtitle="Nine years of production work across languages, runtimes, and clouds."
+          subtitle="Six years of production work across languages, runtimes, and clouds."
         />
 
         <div className="space-y-7">

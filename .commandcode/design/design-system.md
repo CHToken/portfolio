@@ -64,6 +64,8 @@ Three families, each with one job.
 | Body | Inter | `font-sans` | Prose, UI labels, card copy |
 | Metadata | JetBrains Mono | `font-mono` | Labels, periods, stack tags, index numbers |
 
+Hero name is set at `clamp(3.75rem, 11vw, 8.5rem)` with `leading-[0.88]` and `tracking-[-0.03em]` — the largest type on the page by a wide margin. It flows with the viewport rather than snapping between breakpoints.
+
 ### Scale
 
 | Token | Size / line-height | Use |
@@ -119,7 +121,7 @@ Reveal: opacity 0→1, blur 10px→0, y 12px→0, stagger `index * 60ms` capped 
 - **`.btn-outline`** — `border-ink-700`, text lifts to `ink-200` on hover.
 - **`.dossier-card`** / **`.dossier-card-hover`** — bordered `paper-50` panel; hover lifts border to `ink-700` and fill to `paper-100`.
 - **`.section-padding`**, **`.section-rule`**, **`.tag`**, **`.link`** — layout and text helpers.
-- **`ProjectIndex`** — numbered ledger of projects with a sticky preview panel (desktop) and inline preview (mobile). Row hover/focus swaps the preview.
+- **`ProjectIndex`** — numbered ledger of projects with a sticky preview panel (desktop) and inline preview (mobile). The active project follows scroll position (row nearest 42% of the viewport), with hover/focus taking over on contact; a `NN — progress — MM` counter tracks position through the list.
 - **`ProofLedger`** — four real metrics with a click-free count-up on first view.
 - **`Reveal`** — blur-to-focus entrance wrapper.
 - **`SectionHeading`** — ruled two-column heading band.

@@ -48,7 +48,7 @@ const workExperience = [
     id: 'freelance',
     company: 'Freelance',
     role: 'Full-Stack Engineer',
-    period: '2017 – 2024',
+    period: '2019 – 2021',
     location: 'Global',
     highlights: [
       'Delivered high-performance web applications, APIs, and frontends for diverse global clients across multiple regions',

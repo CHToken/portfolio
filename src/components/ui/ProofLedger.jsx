@@ -5,7 +5,7 @@ const PROOF = [
   { value: 98, suffix: '%', label: 'Infrastructure cost reduction', context: 'Miraton Matador' },
   { value: 4, suffix: '', label: 'LLM training pipeline stages owned', context: 'Qwen 22B' },
   { value: 15, suffix: 'ms', label: 'Order auto-accept latency', context: 'QuickTouch' },
-  { value: 9, suffix: ' yrs', label: 'Shipping production systems', context: '2017 — present' },
+  { value: 6, suffix: ' yrs', label: 'Shipping production systems', context: '2019 — present' },
 ];
 
 function CountUp({ to, suffix, start }) {

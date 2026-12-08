@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-server/
 build/
+seo.generated.json
 
 # Environment variables (may contain secrets/keys)
 .env

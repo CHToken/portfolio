@@ -8,8 +8,8 @@ export default function ClientProjects() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Client Work"
-          title="Delivered Through TechyTro"
-          subtitle="Production platforms for fintech, ticketing, telecom, and Web3 clients."
+          title="Client platforms built through TechyTro"
+          subtitle="Production fintech, event ticketing, telecom VTU, and Web3 platforms delivered for clients across Nigeria."
         />
         <ProjectIndex projects={clientProjects} isClient />
       </div>

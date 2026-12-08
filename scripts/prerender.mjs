@@ -42,6 +42,18 @@ template = template.replace(
   `<div id="root">${slimmed}</div>`
 );
 
+// Inject the project/skill graph built by scripts/seo.mjs. It is generated
+// from the content data, so it cannot drift from what the page shows.
+const generatedSchemaPath = path.resolve('seo.generated.json');
+if (fs.existsSync(generatedSchemaPath)) {
+  const generated = fs.readFileSync(generatedSchemaPath, 'utf8');
+  JSON.parse(generated); // fail the build rather than ship invalid JSON-LD
+  template = template.replace(
+    '</head>',
+    `  <script type="application/ld+json">${generated}</script>\n</head>`
+  );
+}
+
 fs.writeFileSync(indexPath, template);
 
 const bytes = Buffer.byteLength(template);

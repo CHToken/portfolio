@@ -9,8 +9,8 @@ export default function WorkExperience() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Experience"
-          title="Where I've Made an Impact"
-          subtitle="From scaling banking infrastructure to building real-time food delivery systems."
+          title="Backend engineering and infrastructure roles"
+          subtitle="Six years across banking infrastructure, real-time food delivery, escrow payments, and freelance full-stack work."
         />
 
         <div className="relative">

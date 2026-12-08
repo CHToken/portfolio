@@ -11,8 +11,8 @@ export default function SkillsClassified() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Skills"
-          title="Five domains I deliver in"
-          subtitle="Not a tag cloud — the areas where I can own the outcome end to end."
+          title="AI engineering, distributed systems and automation"
+          subtitle="Five domains where I own the outcome end to end — LLM fine-tuning, high-scale backend, trading bots, Web3, and full-stack delivery."
         />
 
         <div className="border-t border-ink-900">

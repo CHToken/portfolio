@@ -8,8 +8,8 @@ export default function PersonalProjects() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Projects"
-          title="Built Independently"
-          subtitle="Products and research I own end to end — payments, trading, LLMs, and tooling."
+          title="AI, payments and trading projects"
+          subtitle="Products and research I own end to end — Solana payments, low-latency trading bots, LLM fine-tuning, and developer tooling."
         />
         <ProjectIndex projects={personalProjects} />
       </div>

@@ -6,63 +6,115 @@ import social from '../../data/social';
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState('#home');
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const ids = navigation.map((item) => item.href.slice(1));
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0);
+
+      const readingLine = window.scrollY + window.innerHeight * 0.35;
+      let current = ids[0];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= readingLine) current = id;
+      });
+      setActive(`#${current}`);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-paper/90 backdrop-blur-sm border-b border-ink-900' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-base ${
+        scrolled ? 'border-b border-ink-900 bg-paper/90 backdrop-blur-sm' : 'bg-transparent'
       }`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-12 md:h-14">
-          <a href="#home" className="text-xs font-mono tracking-[0.2em] uppercase text-ink-400 hover:text-ink-200 transition-colors">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-12 items-center justify-between md:h-14">
+          <a
+            href="#home"
+            className="font-mono text-2xs uppercase tracking-[0.2em] text-ink-400 transition-colors duration-fast hover:text-ink-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600"
+          >
             Soledayo Fadakinte
           </a>
 
-          <nav className="hidden md:flex items-center gap-1">
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="px-3 py-1.5 text-xs font-mono tracking-wider uppercase text-ink-600 hover:text-ink-300 transition-colors focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600"
-              >
-                {item.name}
-              </a>
-            ))}
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+            {navigation.map((item) => {
+              const isActive = active === item.href;
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative px-3 py-1.5 font-mono text-2xs uppercase tracking-wider transition-colors duration-fast focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600 ${
+                    isActive ? 'text-ink-100' : 'text-ink-600 hover:text-ink-300'
+                  }`}
+                >
+                  {item.name}
+                  <span
+                    className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-brass-500 transition-transform duration-base ease-out ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
-            <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="btn-primary text-xs !py-2 !px-4">
+          <div className="hidden items-center gap-3 md:flex">
+            <a
+              href={social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary !px-4 !py-2 text-xs"
+            >
               Connect
             </a>
           </div>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-3 text-ink-500 hover:text-ink-200 hover:bg-ink-900/50 transition-colors focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600 min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label="Toggle menu"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center p-3 text-ink-500 transition-colors duration-fast hover:bg-paper-100 hover:text-ink-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-brass-600 md:hidden"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
+      <div className="h-px w-full bg-ink-900">
+        <div
+          className="h-px origin-left bg-brass-600 transition-[width] duration-base ease-out"
+          style={{ width: `${progress * 100}%` }}
+          role="presentation"
+        />
+      </div>
+
       {mobileOpen && (
-        <div className="md:hidden bg-paper/95 backdrop-blur-sm border-b border-ink-900">
-          <div className="px-6 py-4 space-y-1">
+        <div id="mobile-nav" className="border-b border-ink-900 bg-paper/95 backdrop-blur-sm md:hidden">
+          <nav className="space-y-1 px-6 py-4" aria-label="Mobile">
             {navigation.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-3 text-xs font-mono tracking-wider uppercase text-ink-500 hover:text-ink-200 hover:bg-ink-900/30 transition-colors min-h-[44px] flex items-center"
+                className="flex min-h-[44px] items-center px-3 py-3 font-mono text-2xs uppercase tracking-wider text-ink-500 transition-colors duration-fast hover:bg-paper-100 hover:text-ink-200"
               >
                 {item.name}
               </a>
@@ -71,12 +123,12 @@ export default function Header() {
               href={social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-xs text-center mt-3 block"
+              className="btn-primary mt-3 block text-center text-xs"
               onClick={() => setMobileOpen(false)}
             >
               Connect
             </a>
-          </div>
+          </nav>
         </div>
       )}
     </header>

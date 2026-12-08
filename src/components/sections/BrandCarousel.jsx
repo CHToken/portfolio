@@ -20,34 +20,35 @@ const ICON_MAP = {
 function TechLogo({ item }) {
   if (item.icon && ICON_MAP[item.icon]) {
     const IconComponent = ICON_MAP[item.icon];
-    return <IconComponent size={16} className="text-ink-600 group-hover:text-ink-400 transition-colors duration-200 shrink-0" />;
+    return <IconComponent size={15} className="shrink-0 text-ink-600 transition-colors duration-base group-hover:text-ink-500" aria-hidden="true" />;
   }
-  return <span className="text-xs text-ink-600 group-hover:text-ink-400 shrink-0 font-mono">{item.fallback || '◆'}</span>;
+  return <span className="shrink-0 font-mono text-2xs text-ink-600" aria-hidden="true">{item.fallback || '◆'}</span>;
 }
 
-function CarouselRow({ items, reverse = false, textOnly = false }) {
+function CarouselRow({ items, reverse = false, textOnly = false, id }) {
   const displayItems = [...items, ...items];
 
   return (
-    <div className="overflow-hidden py-2">
-      <div className="flex gap-3 whitespace-nowrap animate-scroll" style={reverse ? { animationDirection: 'reverse' } : {}}>
-        <div className="flex gap-3 shrink-0">
-          {displayItems.map((item, i) => (
-            <div key={`${item.name}-${i}`} className="flex items-center gap-2 px-3 py-1.5 border border-ink-900 hover:border-ink-700 hover:bg-paper-50 transition-colors duration-200 group">
-              {!textOnly && <TechLogo item={item} />}
-              <span className="text-ink-500 text-[11px] font-mono group-hover:text-ink-300 transition-colors">{item.name}</span>
-            </div>
-          ))}
-        </div>
-        <div className="flex gap-3 shrink-0">
-          {displayItems.map((item, i) => (
-            <div key={`${item.name}-dup-${i}`} className="flex items-center gap-2 px-3 py-1.5 border border-ink-900 hover:border-ink-700 hover:bg-paper-50 transition-colors duration-200 group">
-              {!textOnly && <TechLogo item={item} />}
-              <span className="text-ink-500 text-[11px] font-mono group-hover:text-ink-300 transition-colors">{item.name}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="relative overflow-hidden py-1">
+      <ul
+        id={id}
+        className="flex w-max animate-scroll gap-2 whitespace-nowrap"
+        style={reverse ? { animationDirection: 'reverse' } : undefined}
+        aria-label={undefined}
+      >
+        {displayItems.map((item, i) => (
+          <li
+            key={`${item.name}-${i}`}
+            aria-hidden={i >= items.length ? 'true' : undefined}
+            className="group flex items-center gap-2 border border-ink-900 px-3 py-1.5 transition-colors duration-base hover:border-ink-700 hover:bg-paper-50"
+          >
+            {!textOnly && <TechLogo item={item} />}
+            <span className="font-mono text-2xs text-ink-500 transition-colors duration-base group-hover:text-ink-300">
+              {item.name}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -55,16 +56,35 @@ function CarouselRow({ items, reverse = false, textOnly = false }) {
 export default function BrandCarousel() {
   return (
     <section id="partners" className="section-padding overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading label="Stack & Clients" title="Where I've Made an Impact" subtitle="Technologies and organizations I've delivered for." />
-        <div className="space-y-8">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          label="Stack & Clients"
+          title="Tools I reach for, teams I've shipped with"
+          subtitle="Nine years of production work across languages, runtimes, and clouds."
+        />
+
+        <div className="space-y-7">
           <div>
-            <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-600 mb-2">Core Technologies</p>
-            <CarouselRow items={brands.technologies} />
+            <p className="mb-2.5 font-mono text-2xs uppercase tracking-[0.2em] text-ink-600">
+              Core technologies
+            </p>
+            <CarouselRow items={brands.technologies} id="tech-stack" />
+            <ul className="sr-only">
+              {brands.technologies.map((item) => (
+                <li key={item.name}>{item.name}</li>
+              ))}
+            </ul>
           </div>
           <div>
-            <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-ink-600 mb-2">Companies & Collaborations</p>
-            <CarouselRow items={brands.clients} reverse textOnly />
+            <p className="mb-2.5 font-mono text-2xs uppercase tracking-[0.2em] text-ink-600">
+              Companies &amp; collaborations
+            </p>
+            <CarouselRow items={brands.clients} reverse textOnly id="client-logos" />
+            <ul className="sr-only">
+              {brands.clients.map((item) => (
+                <li key={item.name}>{item.name}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

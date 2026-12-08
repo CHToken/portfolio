@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design System — Soledayo Fadakinte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #0c0c0c; --paper-50: #1a1a18; --paper-100: #161614; --paper-300: #0e0e0d;
+    --ink-100: #f5f4f2; --ink-200: #ebe9e7; --ink-300: #e0ddd9; --ink-400: #d5d1cc;
+    --ink-500: #b8b3ab; --ink-600: #9c9690; --ink-700: #78726c; --ink-800: #57524d; --ink-900: #3a3632;
+    --brass-400: #e0bc71; --brass-500: #d4a853; --brass-600: #c4912e;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --dur-fast: 150ms; --dur-base: 240ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  body { background: var(--paper); color: var(--ink-400); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; padding: 3rem 1.5rem; }
+  .wrap { max-width: 68rem; margin: 0 auto; display: grid; gap: 3rem; }
+  .band { border: 1px solid var(--ink-900); background: var(--paper-50); padding: 2rem; }
+  .label { font-family: var(--font-mono); font-size: .6875rem; text-transform: uppercase; letter-spacing: .2em; color: var(--ink-600); margin-bottom: 1.25rem; }
+  h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 400; line-height: 1.02; letter-spacing: -.02em; color: var(--ink-100); }
+  h1 em { font-style: italic; color: var(--ink-200); }
+  h2 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; color: var(--ink-100); letter-spacing: -.01em; }
+  p.body { font-size: .9375rem; line-height: 1.7; color: var(--ink-400); max-width: 68ch; }
+  .head { border-bottom: 1px solid var(--ink-900); padding-bottom: 1.5rem; }
+  .head-meta { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-600); margin-top: 1rem; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .75rem; }
+  .swatch { border: 1px solid var(--ink-900); }
+  .swatch .chip { height: 4rem; }
+  .swatch .meta { padding: .5rem .6rem; background: var(--paper-100); }
+  .swatch .name { font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-300); }
+  .swatch .hex { font-family: var(--font-mono); font-size: .625rem; color: var(--ink-600); margin-top: .15rem; }
+  .type-row { border-top: 1px solid var(--ink-900); padding: 1.25rem 0; display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: baseline; }
+  .type-row .tag { font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-600); }
+  .display-sample { font-family: var(--font-display); font-size: 3rem; line-height: 1.05; color: var(--ink-100); }
+  .body-sample { font-size: 1rem; line-height: 1.7; color: var(--ink-400); }
+  .mono-sample { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-600); }
+  .buttons { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .btn-primary { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.5rem; background: var(--ink-100); color: var(--paper); font-size: .875rem; font-weight: 500; text-decoration: none; transition: background var(--dur-fast); border: 1px solid transparent; }
+  .btn-primary:hover { background: #fff; }
+  .btn-outline { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.5rem; background: transparent; color: var(--ink-300); border: 1px solid var(--ink-700); font-size: .875rem; font-weight: 500; text-decoration: none; transition: color var(--dur-fast), border-color var(--dur-fast); }
+  .btn-outline:hover { color: var(--ink-200); border-color: var(--ink-500); }
+  .ledger { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--ink-900); }
+  @media (min-width: 720px) { .ledger { grid-template-columns: repeat(4, 1fr); } }
+  .ledger-cell { padding: 1.5rem 1rem 1.5rem 0; border-bottom: 1px solid var(--ink-900); }
+  .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--ink-900); }
+  .ledger-cell .num { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; color: var(--ink-100); }
+  .ledger-cell .cap { font-size: .75rem; line-height: 1.6; color: var(--ink-500); margin-top: .75rem; }
+  .ledger-cell .ctx { font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-600); margin-top: .25rem; }
+  .list { list-style: none; border-top: 1px solid var(--ink-900); }
+  .list li { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--ink-900); }
+  .list .idx { font-family: var(--font-mono); font-size: .6875rem; color: var(--brass-500); }
+  .list .title { font-size: 1.125rem; font-weight: 500; color: var(--ink-100); }
+  .list .desc { font-size: .875rem; color: var(--ink-500); margin-top: .35rem; }
+  .list .stack { font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-600); margin-top: .6rem; }
+  .list .state { font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .16em; color: var(--brass-600); }
+  .card { border: 1px solid var(--ink-900); background: var(--paper-50); padding: 1.5rem; }
+  .card h3 { font-size: .875rem; font-weight: 600; color: var(--ink-200); }
+  .card p { font-size: .875rem; line-height: 1.65; color: var(--ink-500); margin-top: .5rem; }
+  .light { background: var(--ink-100); color: var(--paper); padding: 2rem; }
+  .light h2 { color: var(--paper); }
+  .light .label { color: #6b6459; }
+  .light p { color: #4a453d; font-size: .875rem; line-height: 1.7; }
+  footer { font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .2em; color: var(--ink-600); text-align: center; padding-top: 1rem; }
+  .pairs { display: grid; gap: .5rem; font-family: var(--font-mono); font-size: .6875rem; }
+  .pairs div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink-900); padding-bottom: .4rem; color: var(--ink-500); }
+  .pairs span:last-child { color: var(--ink-300); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="label">Design system</div>
+    <h1>Soledayo <em>Fadakinte</em></h1>
+    <div class="head-meta">Dark editorial · token reference · 2026-12-08</div>
+  </header>
+
+  <section class="band">
+    <div class="label">// Color — surfaces</div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background: var(--paper)"></div><div class="meta"><div class="name">paper</div><div class="hex">#0c0c0c</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--paper-50)"></div><div class="meta"><div class="name">paper-50</div><div class="hex">#1a1a18</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--paper-100)"></div><div class="meta"><div class="name">paper-100</div><div class="hex">#161614</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--paper-300)"></div><div class="meta"><div class="name">paper-300</div><div class="hex">#0e0e0d</div></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="label">// Color — ink</div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background: var(--ink-100)"></div><div class="meta"><div class="name">ink-100</div><div class="hex">#f5f4f2</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-300)"></div><div class="meta"><div class="name">ink-300</div><div class="hex">#e0ddd9</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-400)"></div><div class="meta"><div class="name">ink-400</div><div class="hex">#d5d1cc</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-500)"></div><div class="meta"><div class="name">ink-500</div><div class="hex">#b8b3ab</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-600)"></div><div class="meta"><div class="name">ink-600</div><div class="hex">#9c9690</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-700)"></div><div class="meta"><div class="name">ink-700</div><div class="hex">#78726c</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-800)"></div><div class="meta"><div class="name">ink-800</div><div class="hex">#57524d</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ink-900)"></div><div class="meta"><div class="name">ink-900</div><div class="hex">#3a3632</div></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="label">// Color — brass</div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background: var(--brass-400)"></div><div class="meta"><div class="name">brass-400</div><div class="hex">#e0bc71</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--brass-500)"></div><div class="meta"><div class="name">brass-500</div><div class="hex">#d4a853</div></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--brass-600)"></div><div class="meta"><div class="name">brass-600</div><div class="hex">#c4912e</div></div></div>
+    </div>
+    <div style="margin-top:1.5rem">
+      <div class="label" style="margin-bottom:.75rem">// Verified contrast on paper</div>
+      <div class="pairs">
+        <div><span>ink-100</span><span>17.6:1</span></div>
+        <div><span>ink-400</span><span>12.5:1</span></div>
+        <div><span>ink-500</span><span>8.9:1</span></div>
+        <div><span>ink-600 — text floor</span><span>6.7:1</span></div>
+        <div><span>brass-600</span><span>6.9:1</span></div>
+        <div><span>ink-700 — structure only</span><span>4.1:1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="label">// Typography</div>
+    <div class="type-row"><span class="tag">Display · serif</span><span class="display-sample">Where I've Made an Impact</span></div>
+    <div class="type-row"><span class="tag">Body · Inter</span><span class="body-sample">I build AI systems and backend infrastructure that carries money, food, and data at scale, then cut the cost of running them.</span></div>
+    <div class="type-row"><span class="tag">Meta · mono</span><span class="mono-sample">Experience · April 2026 — Present</span></div>
+  </section>
+
+  <section class="band">
+    <div class="label">// Buttons</div>
+    <div class="buttons">
+      <a href="#" class="btn-primary" onclick="return false">Read the work</a>
+      <a href="#" class="btn-outline" onclick="return false">LinkedIn</a>
+    </div>
+    <p class="body" style="margin-top:1.25rem">Focus ring: 1.5px solid var(--brass-600) at 2px offset, applied through <code style="font-family:var(--font-mono);font-size:.75rem;color:var(--ink-300)">*:focus-visible</code>.</p>
+  </section>
+
+  <section class="band">
+    <div class="label">// Proof ledger</div>
+    <div class="ledger">
+      <div class="ledger-cell"><div class="num">98%</div><div class="cap">Infrastructure cost reduction</div><div class="ctx">Miraton Matador</div></div>
+      <div class="ledger-cell"><div class="num">4</div><div class="cap">LLM pipeline stages owned</div><div class="ctx">Qwen 22B</div></div>
+      <div class="ledger-cell"><div class="num">15ms</div><div class="cap">Order auto-accept latency</div><div class="ctx">QuickTouch</div></div>
+      <div class="ledger-cell"><div class="num">9 yrs</div><div class="cap">Shipping production systems</div><div class="ctx">2017 — present</div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="label">// Project index rows</div>
+    <ul class="list">
+      <li><span class="idx">01</span><span><span class="title">FidduPay</span><span class="desc" style="display:block">Digital payments infrastructure built for scale.</span><span class="stack" style="display:block">Rust · TypeScript · Solana</span></span><span class="state">Hackathon</span></li>
+      <li><span class="idx">02</span><span><span class="title">DexTycoon</span><span class="desc" style="display:block">Ultra-low-latency trading tools for Solana.</span><span class="stack" style="display:block">Rust · gRPC · TypeScript</span></span><span class="state">Visit</span></li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="label">// Card surface</div>
+    <div class="card">
+      <h3>High-Scale Backend Systems</h3>
+      <p>Architecting distributed systems that handle millions of requests at minimal cost.</p>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="label">// Inverted band</div>
+    <h2>Everything above, I built alone.<br /><em style="font-style:italic;color:#6b6459">This is the same work, for clients.</em></h2>
+    <p style="margin-top:1rem">TechyTro Software Development is the company I founded to deliver that same engineering for paying clients.</p>
+  </section>
+
+  <footer>Soledayo Fadakinte · design system</footer>
+</div>
+</body>
+</html>

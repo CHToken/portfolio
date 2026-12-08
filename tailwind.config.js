@@ -46,6 +46,19 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
+        display: ['Instrument Serif', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        '3xs': ['0.625rem', { lineHeight: '0.875rem' }],
+        '2xs': ['0.6875rem', { lineHeight: '1.125rem' }],
+      },
+      transitionDuration: {
+        fast: '150ms',
+        base: '240ms',
+        slow: '500ms',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       animation: {
         'scroll': 'scroll 40s linear infinite',

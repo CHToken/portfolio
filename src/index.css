@@ -15,6 +15,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -24,6 +25,11 @@
     font-feature-settings: 'cv11', 'ss01';
   }
 
+  ::selection {
+    background: #c4912e;
+    color: #0c0c0c;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -31,6 +37,7 @@
       transition-duration: 0.01ms !important;
     }
     html { scroll-behavior: auto; }
+    .animate-scroll { animation: none !important; }
   }
 }
 
@@ -40,19 +47,19 @@
   }
 
   .dossier-card-hover {
-    @apply dossier-card transition-colors duration-150 hover:border-ink-700 hover:bg-paper-100;
+    @apply dossier-card transition-colors duration-fast hover:border-ink-700 hover:bg-paper-100;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-medium
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium
            bg-ink-100 text-paper hover:bg-white
-           transition-colors duration-150 no-underline;
+           transition-colors duration-fast no-underline;
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-medium
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium
            border border-ink-700 text-ink-300 hover:border-ink-500 hover:text-ink-200
-           transition-colors duration-150;
+           transition-colors duration-fast;
   }
 
   .section-padding {
@@ -64,12 +71,12 @@
   }
 
   .tag {
-    @apply inline-flex items-center px-2.5 py-0.5 text-[11px] font-mono tracking-wider uppercase
+    @apply inline-flex items-center px-2.5 py-0.5 text-2xs font-mono tracking-wider uppercase
            border border-ink-800 text-ink-500;
   }
 
   .link {
-    @apply text-brass-600 hover:text-brass-400 transition-colors duration-150 underline-offset-4 hover:underline;
+    @apply text-brass-600 hover:text-brass-400 transition-colors duration-fast underline-offset-4 hover:underline;
   }
 }
 

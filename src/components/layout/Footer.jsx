@@ -20,7 +20,7 @@ export default function Footer() {
               <span className="text-ink-400 font-semibold block mb-0.5">Soledayo Fadakinte</span>
               AI Engineer · LLM Researcher · Senior Backend Engineer
             </p>
-            <p className="text-ink-700 text-[11px] leading-relaxed">
+            <p className="text-ink-600 text-2xs leading-relaxed">
               Founder, TechyTro Software Development — Registered in Nigeria.
             </p>
           </div>
@@ -56,8 +56,8 @@ export default function Footer() {
         <hr className="section-rule mt-10 mb-4" />
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-ink-700 text-[11px]">&copy; {new Date().getFullYear()} Soledayo Fadakinte</p>
-          <p className="text-ink-700 text-[11px] font-mono">Lagos, Nigeria</p>
+          <p className="text-ink-600 text-2xs">&copy; {new Date().getFullYear()} Soledayo Fadakinte</p>
+          <p className="text-ink-600 text-2xs font-mono">Lagos, Nigeria</p>
         </div>
       </div>
     </footer>
